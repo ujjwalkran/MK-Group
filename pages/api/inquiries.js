@@ -1,4 +1,7 @@
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
+const RATE_LIMIT_WINDOW_MS = 10 * 60 * 1000
+const RATE_LIMIT_MAX_REQUESTS = 5
+const submissionAttempts = new Map()
 
 export const config = {
     api: {
@@ -24,9 +27,44 @@ export default async function handler(req, res) {
         return res.status(405).json({ error: "Method not allowed." })
     }
 
+    const allowedOrigin = (process.env.NEXT_PUBLIC_SITE_URL || "https://mkgroup7.com").replace(/\/+$/, "")
+    const origin = req.headers.origin
+    const referer = req.headers.referer
+    const secFetchSite = req.headers["sec-fetch-site"]
+    const isLocalRequest = origin === "http://localhost:3000" || origin === "http://127.0.0.1:3000"
+
+    if (!isLocalRequest) {
+        if (secFetchSite && secFetchSite !== "same-origin") {
+            return res.status(403).json({ error: "Forbidden." })
+        }
+        if (origin && origin !== allowedOrigin) {
+            return res.status(403).json({ error: "Forbidden." })
+        }
+        if (!origin && referer && !referer.startsWith(`${allowedOrigin}/`)) {
+            return res.status(403).json({ error: "Forbidden." })
+        }
+    }
+
+    const forwardedFor = req.headers["x-forwarded-for"]
+    const ip = (typeof forwardedFor === "string" ? forwardedFor.split(",")[0] : req.socket?.remoteAddress) || "unknown"
+    const now = Date.now()
+    const attempt = submissionAttempts.get(ip)
+    const recentAttempts = attempt && now - attempt.startedAt < RATE_LIMIT_WINDOW_MS
+        ? attempt
+        : { startedAt: now, count: 0 }
+
+    recentAttempts.count += 1
+    submissionAttempts.set(ip, recentAttempts)
+    if (recentAttempts.count > RATE_LIMIT_MAX_REQUESTS) {
+        return res.status(429).json({ error: "Too many requests. Please try again later." })
+    }
+
     const body = req.body && typeof req.body === "object" && !Array.isArray(req.body)
         ? req.body
         : {}
+    if (typeof body.website === "string" && body.website.trim()) {
+        return res.status(400).json({ error: "Unable to submit inquiry." })
+    }
     const name = typeof body.name === "string" ? body.name.trim() : ""
     const phone = typeof body.phone === "string" ? body.phone.trim() : ""
     const email = typeof body.email === "string" ? body.email.trim() : ""

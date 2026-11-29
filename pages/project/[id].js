@@ -1,6 +1,4 @@
 import Link from "next/link"
-import { useRouter } from "next/router"
-import { useEffect, useState } from "react"
 import Layout from "../../components/layout/Layout"
 import projectData from "../../util/project.json"
 
@@ -59,23 +57,19 @@ const swiperOptions = {
 }
 
 
-const BlogDetails = () => {
-
-    let Router = useRouter()
-
-    const [project, setProject] = useState(null)
-
-
-    const { id } = Router.query
-
-    useEffect(() => {
-        setProject(projectData.find((projectData) => projectData.id == id))
-    }, [id])
-
-
+const ProjectDetails = ({ project }) => {
     return (
         <>
-            <Layout headerStyle={6}>
+            <Layout
+                headerStyle={6}
+                headTitle={`${project.title} | MK Groups Projects`}
+                seoDescription={`${project.title}, ${project.type} project in ${project.location}. Explore MK Groups project details.`}
+                canonicalPath={`/project/${project.id}`}
+                ogTitle={project.title}
+                ogDescription={`Explore ${project.title} by MK Groups.`}
+                ogImage={`/assets/img/project/${project.img}`}
+                ogImageAlt={project.title}
+            >
 
                 {project && (
                     <>
@@ -151,7 +145,7 @@ const BlogDetails = () => {
                                     <div className="col-lg-12">
                                         <Swiper {...swiperOptions} className="gallery-active">
                                             <SwiperSlide className="gallery-item">
-                                                <img src="/assets/img/gallery/gallery_img01.jpg" alt="" />
+                                                <img src="/assets/img/gallery/gallery_img01.jpg" alt={`${project.title} gallery view`} />
                                                 <Link href="assets/img/gallery/gallery_img01.jpg" className="photo-gallery popup-image">Photo gallery</Link>
                                             </SwiperSlide>
                                             <SwiperSlide className="gallery-item">
@@ -380,4 +374,17 @@ const BlogDetails = () => {
 
 
 
-export default BlogDetails
+export async function getStaticPaths() {
+    return {
+        paths: projectData.map((item) => ({ params: { id: String(item.id) } })),
+        fallback: false,
+    }
+}
+
+export async function getStaticProps({ params }) {
+    const project = projectData.find((item) => String(item.id) === String(params.id))
+    if (!project) return { notFound: true }
+    return { props: { project } }
+}
+
+export default ProjectDetails

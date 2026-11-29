@@ -1,26 +1,20 @@
 import Link from "next/link"
-import { useRouter } from "next/router"
-import { useEffect, useState } from "react"
 import Layout from "../../components/layout/Layout"
 import data from "../../util/team.json"
 
-const BlogDetails = () => {
-
-    let Router = useRouter()
-
-    const [team, setTeam] = useState(null)
-
-
-    const { id } = Router.query
-
-    useEffect(() => {
-        setTeam(data.find((data) => data.id == id))
-    }, [id])
-
-
+const TeamDetails = ({ team }) => {
     return (
         <>
-            <Layout headerStyle={6}>
+            <Layout
+                headerStyle={6}
+                headTitle={`${team.title} | MK Groups Team`}
+                seoDescription={`${team.title}, ${team.desig}, at MK Groups Bengaluru.`}
+                canonicalPath={`/team/${team.id}`}
+                ogTitle={`${team.title} | MK Groups`}
+                ogDescription={`${team.desig} at MK Groups Bengaluru.`}
+                ogImage={`/assets/img/team/${team.img}`}
+                ogImageAlt={team.title}
+            >
 
                 {team && (
                     <>
@@ -31,7 +25,7 @@ const BlogDetails = () => {
                                     <div className="col-lg-5 col-md-9">
                                         <div className="team-details-thumb">
                                             {/* <img src="/assets/img/team/team_details_img.jpg" alt="" /> */}
-                                            <img src={`/assets/img/team/${team.img}`} alt="" style={{ width: "100%" }} />
+                                            <img src={`/assets/img/team/${team.img}`} alt={`${team.title}, ${team.desig} at MK Groups`} style={{ width: "100%" }} />
                                         </div>
                                     </div>
                                     <div className="col-lg-7">
@@ -188,4 +182,17 @@ const BlogDetails = () => {
 
 
 
-export default BlogDetails
+export async function getStaticPaths() {
+    return {
+        paths: data.map((item) => ({ params: { id: String(item.id) } })),
+        fallback: false,
+    }
+}
+
+export async function getStaticProps({ params }) {
+    const team = data.find((item) => String(item.id) === String(params.id))
+    if (!team) return { notFound: true }
+    return { props: { team } }
+}
+
+export default TeamDetails

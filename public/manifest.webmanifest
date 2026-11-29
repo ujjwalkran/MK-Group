@@ -1,0 +1,16 @@
+{
+  "name": "MK Groups",
+  "short_name": "MK Groups",
+  "description": "Real estate, construction, interior design and coworking spaces in Bengaluru.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#0b1f33",
+  "icons": [
+    {
+      "src": "/assets/img/favicon.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

@@ -1,26 +1,20 @@
 import Link from "next/link"
-import { useRouter } from "next/router"
-import { useEffect, useState } from "react"
 import Layout from "../../components/layout/Layout"
 import data from "../../util/blog.json"
 
-const BlogDetails = () => {
-
-    let Router = useRouter()
-
-    const [blogPost, setBlogPost] = useState(null)
-
-
-    const { id } = Router.query
-
-    useEffect(() => {
-        setBlogPost(data.find((data) => data.id == id))
-    }, [id])
-
-
+const BlogDetails = ({ blogPost }) => {
     return (
         <>
-            <Layout headerStyle={6}>
+            <Layout
+                headerStyle={6}
+                headTitle={`${blogPost.title} | MK Groups`}
+                seoDescription={`${blogPost.title}. Read insights from MK Groups in Bengaluru.`}
+                canonicalPath={`/blog/${blogPost.id}`}
+                ogTitle={blogPost.title}
+                ogDescription="MK Groups insights on real estate, construction and coworking in Bengaluru."
+                ogImage={`/assets/img/blog/${blogPost.img}`}
+                ogImageAlt={blogPost.title}
+            >
 
                 {blogPost && (
                     <>
@@ -41,7 +35,7 @@ const BlogDetails = () => {
                                                     </div>
                                                 </div>
                                                 <div className="blog-thumb">
-                                                    <img src={`/assets/img/blog/${blogPost.img}`} alt="" />
+                                                    <img src={`/assets/img/blog/${blogPost.img}`} alt={blogPost.title} />
                                                 </div>
                                                 <p>Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit, sed quia consequuntur magni dolores eos qui ratione voluptatem sequi nesciunt. Neque porro quisquam est</p>
                                                 <p>Denouncing pleasure and praising pain was born and I will give you a complete account of the system, and expound the actual teachings of the great explorer of the truth, the master-builder of human happiness. No one rejects, dislikes, or avoids pleasure itself, because it is pleasure, but because those who do not know how to pursue pleasure rationally encounter consequences</p>
@@ -286,6 +280,19 @@ const BlogDetails = () => {
             </Layout>
         </>
     )
+}
+
+export async function getStaticPaths() {
+    return {
+        paths: data.map((item) => ({ params: { id: String(item.id) } })),
+        fallback: false,
+    }
+}
+
+export async function getStaticProps({ params }) {
+    const blogPost = data.find((item) => String(item.id) === String(params.id))
+    if (!blogPost) return { notFound: true }
+    return { props: { blogPost } }
 }
 
 export default BlogDetails

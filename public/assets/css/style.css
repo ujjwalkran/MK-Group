@@ -9580,3 +9580,8 @@ body.mobile-menu-visible .header-style-five .mk-mobile-navigation-item {
 .header-style-five.mk-light-hero-header .menu-area:not(.sticky-menu) .mk-mobile-toggle span {
     background: #202020;
 }
+/* Keyboard focus fallback for all interactive controls */
+:focus-visible {
+  outline: 3px solid #005fcc;
+  outline-offset: 3px;
+}

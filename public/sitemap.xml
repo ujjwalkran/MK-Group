@@ -1,15 +1,31 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://mk-group-phi.vercel.app/</loc>
+    <loc>https://mkgroup7.com/</loc>
   </url>
   <url>
-    <loc>https://mk-group-phi.vercel.app/realestate</loc>
+    <loc>https://mkgroup7.com/realestate</loc>
   </url>
   <url>
-    <loc>https://mk-group-phi.vercel.app/coworking</loc>
+    <loc>https://mkgroup7.com/coworking</loc>
   </url>
   <url>
-    <loc>https://mk-group-phi.vercel.app/contact</loc>
+    <loc>https://mkgroup7.com/contact</loc>
   </url>
+  <url><loc>https://mkgroup7.com/faq</loc></url>
+  <url><loc>https://mkgroup7.com/mission</loc></url>
+  <url><loc>https://mkgroup7.com/overview</loc></url>
+  <url><loc>https://mkgroup7.com/blog</loc></url>
+  <url><loc>https://mkgroup7.com/project</loc></url>
+  <url><loc>https://mkgroup7.com/team</loc></url>
+  <url><loc>https://mkgroup7.com/testimonial</loc></url>
+  <url><loc>https://mkgroup7.com/blog/1</loc></url>
+  <url><loc>https://mkgroup7.com/blog/2</loc></url>
+  <url><loc>https://mkgroup7.com/blog/3</loc></url>
+  <url><loc>https://mkgroup7.com/project/1</loc></url>
+  <url><loc>https://mkgroup7.com/project/2</loc></url>
+  <url><loc>https://mkgroup7.com/project/3</loc></url>
+  <url><loc>https://mkgroup7.com/team/1</loc></url>
+  <url><loc>https://mkgroup7.com/team/2</loc></url>
+  <url><loc>https://mkgroup7.com/team/3</loc></url>
 </urlset>
