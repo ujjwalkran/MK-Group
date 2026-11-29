@@ -119,7 +119,12 @@ export default async function handler(req, res) {
         })
 
         if (!providerResponse.ok) {
-            console.error("Resend rejected an inquiry email:", providerResponse.status)
+            const providerError = await providerResponse.text()
+            console.error(
+                "Resend rejected an inquiry email:",
+                providerResponse.status,
+                providerError.slice(0, 1000)
+            )
             return res.status(502).json({ error: "Inquiry delivery failed. Please try again." })
         }
 

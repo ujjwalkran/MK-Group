@@ -90,7 +90,7 @@ export default function Sidebar() {
                 </div>
                 <div className="sidebar-contact">
                     <ul className="list-wrap">
-                        <li><Link href="mailto:relandgroup@mail.com">relandgroup@mail.com</Link></li>
+                        <li><Link href="mailto:customer_support@mkgroup7.com">customer_support@mkgroup7.com</Link></li>
                         <li><Link href="tel:0123456789">+7 495 127 5451</Link></li>
                     </ul>
                     <div className="sidebar-social">

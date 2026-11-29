@@ -1,4 +1,3 @@
-import Link from "next/link"
 import Image from "next/image"
 
 export default function About() {
@@ -66,9 +65,6 @@ export default function About() {
                             ))}
                         </div>
 
-                        <Link className="about-modern-link" href="/overview">
-                            More about MK Groups <i className="fas fa-arrow-right" aria-hidden="true" />
-                        </Link>
                     </div>
                 </div>
             </div>

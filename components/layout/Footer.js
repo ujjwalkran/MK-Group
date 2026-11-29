@@ -62,13 +62,13 @@ export default function Footer() {
                                 <i className="fas fa-phone-alt" aria-hidden="true" />
                                 +91 81479 03884
                             </a>
-                            <a href="mailto:contact@mkgroup.com">
+                            <a href="mailto:customer_support@mkgroup7.com">
                                 <i className="fas fa-envelope" aria-hidden="true" />
-                                contact@mkgroup.com
+                                customer_support@mkgroup7.com
                             </a>
                             <address>
                                 <i className="fas fa-map-marker-alt" aria-hidden="true" />
-                                Ward No. 39, HBCS Layout, Chandra Layout, Bengaluru, Karnataka 560072
+                                #105, First and Second Floor HBCS Layout, Chandra Layout, Bengaluru, Karnataka 560072
                             </address>
                         </div>
                     </div>

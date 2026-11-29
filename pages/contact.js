@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from "react"
 import Link from "next/link"
 import Layout from "@/components/layout/Layout"
 
-const officeAddress = "Ward No. 39, HBCS Layout, Chandra Layout, Bengaluru, Karnataka 560072"
+const officeAddress = "#105, First and Second Floor HBCS Layout, Chandra Layout, Bengaluru, Karnataka 560072"
 const directionsUrl = "https://www.google.com/maps/dir/?api=1&destination=Ward%20No.%2039%2C%20HBCS%20Layout%2C%20Chandra%20Layout%2C%20Bengaluru%2C%20Karnataka%20560072"
 const officeMapUrl = "https://www.google.com/maps/embed?pb=!1m17!1m12!1m3!1d3888.272116917254!2d77.51733017507635!3d12.954431487359649!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m2!1m1!2zMTLCsDU3JzE2LjAiTiA3N8KwMzEnMTEuNyJF!5e0!3m2!1sen!2sin!4v1794836915427!5m2!1sen!2sin"
 
@@ -175,13 +175,13 @@ export default function Contact() {
                                         <strong>+91 81479 03884</strong>
                                     </span>
                                 </a>
-                                <a className="mk-contact-detail" href="mailto:contact@mkgroup.com">
+                                <a className="mk-contact-detail" href="mailto:customer_support@mkgroup7.com">
                                     <span className="mk-contact-detail-icon" aria-hidden="true">
                                         <i className="fas fa-envelope" />
                                     </span>
                                     <span>
                                         <small>Email us</small>
-                                        <strong>contact@mkgroup.com</strong>
+                                        <strong>customer_support@mkgroup7.com</strong>
                                     </span>
                                 </a>
                                 <div className="mk-contact-detail">
@@ -380,9 +380,9 @@ export default function Contact() {
                                 <i className="fas fa-phone-alt" aria-hidden="true" />
                                 <span>+91 81479 03884</span>
                             </a>
-                            <a className="mk-location-detail" href="mailto:contact@mkgroup.com">
+                            <a className="mk-location-detail" href="mailto:customer_support@mkgroup7.com">
                                 <i className="fas fa-envelope" aria-hidden="true" />
-                                <span>contact@mkgroup.com</span>
+                                <span>customer_support@mkgroup7.com</span>
                             </a>
                             <div className="mk-location-hours">
                                 <i className="far fa-clock" aria-hidden="true" />
